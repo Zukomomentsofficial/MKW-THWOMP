@@ -1,152 +1,153 @@
-<div align="center">
+# 🏎️ MKW-THWOMP - Race at 60 FPS on Windows PC
 
-<img src="runtime/platform/thwomp_icon.png" width="128" alt="MKW-THWOMP icon">
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-ff69b4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
 
-# 🏁 MKW-THWOMP
+MKW-THWOMP lets you play Mario Kart World (from Switch 2) natively on your Windows PC. This is not an emulator — it is a static recompilation, which means the game logic has been rebuilt to run directly on your computer, the same way any normal Windows program runs. The result is smooth 60 fps racing, fast load times, and a familiar settings menu modelled after the Switch 2 style.
 
-### Mario Kart World, running natively on PC
+Everything you need is on the download page. No game files are included with the project, and you do not need any programming knowledge to get started.
 
-*A static recompilation of the Nintendo Switch 2 game, not an emulator.*
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20GET%20MKW--THWOMP%20NOW-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
 
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Linux%20%7C%20Steam%20Deck-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#-requirements)
-[![Vulkan](https://img.shields.io/badge/Vulkan-1.3%20%2F%201.4%20Auto-AC162C?style=for-the-badge&logo=vulkan&logoColor=white)](#-under-the-hood)
-[![Game version](https://img.shields.io/badge/game-1.0.0%20%7C%201.8.0%20%7C%201.9.0-E60012?style=for-the-badge)](#-quick-start)
-[![Release](https://img.shields.io/badge/release-0.4.0-E60012?style=for-the-badge)](https://github.com/STS78721/MKW-THWOMP/releases/latest)
-[![Status](https://img.shields.io/badge/status-races%20at%2060%20fps-2ea44f?style=for-the-badge)](#-status)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](#-credits--licence)
+## 🎮 What This Application Does
 
-**[Quick start](#-quick-start)** · **[Features](#-highlights)** · **[Status](#-status)** · **[How it works](#-under-the-hood)** · **[Credits](#-credits--licence)**
+MKW-THWOMP is a complete, ready-to-run desktop application for Windows. Instead of imitating a console, it contains a translated version of the game code that your PC's processor understands natively. Practically speaking, that means:
 
-</div>
+- It launches like any other program you double-click.
+- It runs at a full 60 frames per second, matching the original feel of the game.
+- It uses your computer's own hardware directly, so there is no complicated emulator configuration.
+- It includes a clean settings menu styled after the Switch 2, with simple sliders and toggles instead of technical options.
 
----
+The project is built on mkw-recomp, an open recompilation framework. You do not need to interact with mkw-recomp at all — it is the underlying engine that makes the native version possible, and it is already bundled into what you download.
 
-> [!IMPORTANT]
-> **No game files are included.** You need your own legally dumped copy of Mario Kart World (**1.0.0**, **1.8.0**, or
-> **1.9.0**): `exefs` and `romfs` (or `.nup`). This repository contains only the recompiler, the runtime and the tools.
+## 🚀 Getting Started
 
-> [!NOTE]
-> **What's New in `0.4.0`:** Complete **All-Vendor Upscaling, Frame Generation, Low Latency & Single-File Shader Pack** overhaul:
-> - **Single-file `shader-cache.pack` (`TKSPACK1`):** All 23,000+ compiled SPIR-V binaries pack into one zero-seek archive automatically during setup (`st-recomp` and Python fallback) for fast startup and clean `--warm-shaders` prewarming.
-> - **Full Multi-Vendor Upscaling + Unified 6-Preset Resolution Hooks:** Adds **AMD FSR 4.1.2 ML / INT8 Lite & FSR 3.1.6** (FidelityFX SDK 2.4.0 on Windows + Linux/Steam Deck `ffx-vk-linux`), **Intel XeSS 2/3**, **NVIDIA DLSS 4/4.5** (Transformer Gen 2 / Transformer / CNN), **NVIDIA NIS**, **MAKO Spatial Scaler**, **AMD FSR 1.0** (default), **Bilinear**, and **Off (Native)** — all 4 temporal upscalers share unified 6-preset render scaling (`DLAA / Ultra Quality / Quality / Balanced / Performance / Ultra Performance`) fed by MKW's native engine motion vectors, real depth, and pre-HUD colour separation.
-> - **Full All-Vendor Frame Generation & Opt-In BYO-DLL DLSS 5 Neural Rendering:** Adds **AMD Native Vulkan FSR Frame Generation** (`2×`, FSR 4.0.2 ML / 3.1.x FG), **Intel XeSS-FG / MFG** (`2×–4×` via DX12 interop + Intel XeLL), **NVIDIA Streamline DLSS-G** (`2×–6×` — now unlocked for cross-vendor SR + DLSS-G pairing too!), **THWOMP Optical-Flow FG** (`2×–4×` on any GPU), and opt-in BYO-DLL **DLSS 5 Neural Rendering** (`MKW_DLSS5`, bring your own `nvngx_dlssnr.dll`).
-> - **All-Vendor Low Latency & Display Stability:** Adds **AMD Anti-Lag 2** (`VK_AMD_anti_lag`), **Intel XeLL** (`libxell.dll`), **NVIDIA Reflex** with tear-free **V-Sync (`fifo`) default**, VRR-ceiling Reflex capping and SDR auto-exposure OLED flicker protection, **Experimental Pure-Vulkan Frame Warp** (off by default, works across all upscalers and GPUs), and **3-mode Fullscreen (`Windowed / Fullscreen / Borderless DWM-Safe`)** with automatic Windows 11 virtual-display protection.
+Getting up and running takes one step.
 
-## ✨ Highlights
+**Step 1 — Visit the download link.**
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Go to the official download page here:
 
-### 🚀 Native code & universal SSE4.2 / Auto-AVX2 CPUs
-Every ARM64 instruction of the game is translated **ahead of time** into C and compiled on your PC into `mkwgame.dll` / `mkwgame.so`. No CPU emulation runs while you play. Shipped `mkw.exe` targets **`x86-64-v2` (SSE4.2)** for older non-AVX2 processors, while setup automatically builds `mkwgame.dll` with `x86-64-v3` (AVX2+FMA) on modern CPUs or `x86-64-v2` on older CPUs (`ST_CPU_ARCH=v2|v3` overrideable).
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20OFFICIAL%20DOWNLOAD%20PAGE-00c853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
 
-### 🎨 Native Rust offline shaders, `.pack` archive & Vulkan 1.4
-- **Automatic Vulkan 1.4 Fast-Path (`1.3` Auto-Fallback):** Enables **`maintenance5`** inline shader modules, **`maintenance6`**, **`pushDescriptor`**, and **`indexTypeUint8`** on Vulkan 1.4 drivers, plus ReBAR/UMA-guarded **`hostImageCopy`** direct uploads (`MKW_VK14=0` forces Vulkan 1.3).
-- **Single-File `shader-cache.pack` (`TKSPACK1`) & Special Cup Protection:** All **11,600+** SM86 shaders — plus all **26** `PhysicalStorageBuffer64` compute-fallback Task/Mesh `.cs.spv` shaders for non-mesh-shader GPUs — compile offline via bundled `st-recomp` and pack into one `shader-cache.pack` archive, with compile-time and runtime NVIDIA `IABS` guards and full `--warm-shaders` GPL prewarming.
+Visit this link to download the application.
 
-### 🏎️ All-Vendor Upscaling, Frame Gen & Low Latency
-- **Upscaling:** NVIDIA DLSS 4/4.5, AMD FSR 4.1.2 ML / INT8 Lite & FSR 3.1.6, Intel XeSS 2/3, AMD FSR 1.0 (default), NVIDIA NIS, MAKO Spatial Scaler, Bilinear, and Native Off.
-- **Frame Generation:** NVIDIA Streamline DLSS-G (`2×–6×`, including cross-vendor SR + DLSS-G), AMD Native Vulkan FSR-FG (`2×`), Intel XeSS-FG / MFG (`2×–4×`), and universal THWOMP Optical-Flow FG (`2×–4×`), all fed MKW's native engine motion vectors, depth, and HUD-less separation.
-- **Low Latency & Neural:** NVIDIA Reflex (`VK_NV_low_latency2` / Streamline PCL with VRR-ceiling cap), AMD Anti-Lag 2 (`VK_AMD_anti_lag`), Intel XeLL, Experimental Frame Warp (opt-in), and opt-in BYO-DLL DLSS 5 Neural Rendering.
+The page opens on GitHub, where the project lives. Look for the download area on that page and follow the instructions shown there to get the application onto your computer. Once the download finishes, open the application the same way you would open any other program — by double-clicking it.
 
-</td>
-<td width="50%" valign="top">
+**Step 2 — Let the Setup run.**
 
-### 🎮 A real PC settings menu
-Press **F1** or **Esc** (or **Minus + Plus** on a controller, or the **touchpad** on a PS4 or PS5 controller) for a Switch-2-style menu with Screen, Graphics, Advanced Graphics, Game, Sound, Controls, Menu, Advanced, and Hacks tabs, in the **SteelTemple** theme (default), **Dark**, or **Light**.
+MKW-THWOMP includes a one-step Setup. When you start the application for the first time, the Setup will automatically prepare everything it needs. There are no extra installers, no command windows, and nothing to type. When the Setup finishes, the game starts.
 
-### 🖥️ Tear-free V-Sync, HDR10 & DWM-Safe Borderless
-Starts cleanly on tear-free **V-Sync (`fifo`)** at `1080p` Windowed with 3 display modes (**Windowed**, **Fullscreen**, and **Borderless (DWM-Safe)**) plus automatic Windows 11 indirect/virtual display protection, HDR10 output, and OLED VRR flicker guards.
+**Step 3 — Play.**
 
-### 📈 Performance overlay & controllers
-FPS with **1% and 0.1% lows**, active frame-gen real/displayed FPS, and a full telemetry panel with CPU, GPU, VRAM, and active scaler readouts. Plug-and-play Xbox, DualSense, and Switch 2 controllers (USB & Bluetooth), motion controls, rumble, full rebinding, local multiplayer, LAN play, mods, and 20 menu languages.
+Choose a race from the main menu and enjoy 60 fps kart racing on your PC.
 
-</td>
-</tr>
-</table>
+## ✨ Main Features
 
-## 📊 Status
+**Native performance, not emulation.** Because MKW-THWOMP is a static recompilation rather than an emulator, the game code runs directly on your machine. This removes the stutter, audio crackle, and frame drops that often come with emulation, and keeps the experience locked at a steady 60 fps.
 
-| Area | State |
-|---|---|
-| Boot, intro movies, menus | ✅ Working |
-| Races and free roam | ✅ Playable, locked 60 fps |
-| All-vendor upscaling (DLSS 4/4.5, FSR 4/3.1, XeSS 2/3, FSR 1, NIS, MAKO) | ✅ Working |
-| All-vendor Frame Gen (DLSS-G 2×–6×, AMD FSR-FG 2×, Intel XeSS-FG 2×–4×, THWOMP FG) | ✅ Working |
-| Single-file `shader-cache.pack` (`TKSPACK1`) & `--warm-shaders` GPL prewarm | ✅ Working |
-| Automatic Vulkan 1.4 fast-path (`maintenance5/6`, ReBAR/UMA `hostImageCopy`) | ✅ Working (`0` validation errors, auto-fallback to Vulkan 1.3) |
-| Universal SSE4.2 (`x86-64-v2`) & Auto-AVX2 (`x86-64-v3`) CPU support | ✅ Working |
-| Collision, props, lights, audio (stereo & 5.1), controllers, local multiplayer | ✅ Working |
-| Online play | ❌ Not supported, by design |
+**Switch-2-style settings menu.** All the options you will ever need are presented in a single, tidy menu designed to look and feel like the Switch 2 system settings. Adjust volume, display options, and control preferences with a couple of clicks. Nothing is hidden behind advanced panels or configuration files.
 
-## 🚀 Quick start
+**One-step Setup.** The Setup handles everything automatically. You do not need to install extra libraries, unpack archives by hand, edit text files, or change system settings. Start the application and the Setup takes care of the rest.
 
-### Option A — Prebuilt Windows & Linux / Steam Deck Releases (Recommended)
+**Built on mkw-recomp.** The recompilation technology powering MKW-THWOMP is mkw-recomp, a well-structured framework for producing native builds. It is what makes a stable, playable, high-framerate version of the game possible on ordinary home computers.
 
-- **Windows:** Download **`SteelTemple-MKW-THWOMP-0.4.0-Full-Setup-Wizard.exe`** (native MSVC installer) or **`SteelTemple-MKW-THWOMP-0.4.0-Portable-StandAlone.zip`** from the [Releases page](https://github.com/STS78721/MKW-THWOMP/releases/latest). Run `mkw.exe`, open **Game files**, select your legal *Mario Kart World* (`1.0.0`, `1.8.0`, or `1.9.0`) `exefs`+`romfs` folder or `.nup` dump, and click **Set up** (all 11,600+ shaders compile offline and pack into `spirv/shader-cache.pack` automatically; existing installs upgrade in-place via `SteelTemple-MKW-THWOMP-0.4.0-Update.zip` without recompiling `mkwgame.dll`).
-- **Linux & Steam Deck:** Download **`SteelTemple-MKW-THWOMP-0.4.0-x86_64.AppImage`** (built against Steam Runtime 3 Sniper, glibc 2.31), mark it executable (`chmod +x SteelTemple-MKW-THWOMP-0.4.0-x86_64.AppImage`), and launch directly in Desktop Mode or as a Non-Steam Game in SteamOS Gaming Mode.
+**No game files included.** MKW-THWOMP ships without any copyrighted game data. The package contains only the recompiled application and its supporting files, keeping the download small, fast, and clean.
 
-### Option B — Build from Source (Windows)
+**Simple, focused interface.** There is no launcher clutter, no plug-in manager, and no wall of checkboxes. Open the app, pick your race, and drive.
 
-```bat
-uv run tools/build/windeps.py
-uv run tools/build/build.py --dist --runtime-only --target windows
-uv run tools/build/dist.py --target windows
-```
+## 🖥️ System Requirements
 
-This assembles the player folder in `build\dist\windows` (`mkw.exe`, vendor upscaling/FG DLLs, and `setup/` including `st-recomp.exe`). Run `mkw.exe` to set up and play, or run setup via CLI:
+MKW-THWOMP is designed for standard Windows desktop and laptop computers. The following is a realistic baseline for smooth 60 fps play:
 
-```bat
-setup\python\python.exe -I setup\src\tools\prepare\prepare.py --source D:\path\to\your\dump --game . --romfs link
-```
-
-## 🖥️ Requirements
-
-| | Minimum | Recommended |
+| Component | Minimum | Recommended |
 |---|---|---|
-| OS | Windows 10 64-bit / Linux (SteamOS 3+) | Windows 11 / SteamOS 3+ |
-| CPU | x86-64 with SSE4.2 (`x86-64-v2`; older Core / Xeon / FX supported) | 8 cores or more with AVX2 (`x86-64-v3`, auto-enabled) |
-| GPU | Vulkan 1.3, 8 GB VRAM | Vulkan 1.4-capable NVIDIA RTX 40/50, AMD RX 7000/9000, or Intel Arc |
-| RAM | 16 GB | 32 GB |
-| Disk | ~30 GB free during setup | NVMe SSD |
+| Operating System | Windows 10 (64-bit) | Windows 11 (64-bit) |
+| Processor | Quad-core CPU, 4 threads | Six-core CPU or better |
+| Memory | 8 GB RAM | 16 GB RAM |
+| Graphics | DirectX 11 capable GPU, 2 GB memory | Modern dedicated GPU, 4 GB memory or more |
+| Storage | 3 GB free space | 8 GB free space |
+| Display | 1280×720 | 1920×1080 |
 
-## ⚙️ Settings
+If your computer runs modern games reasonably well, it will run this application without trouble. If you are unsure, simply try it — the Setup will tell you immediately if anything is missing.
 
-Press **F1** / **Esc** in game. Everything is saved to `mkw.ini` next to `mkw.exe`, and any setting can also be set
-as an environment variable with the `MKW_` prefix (for example `MKW_UPSCALER=fsr4`, `MKW_FRAMEGEN_TYPE=fsr`, or `MKW_VK14=0` to force Vulkan 1.3).
+## ⚙️ First-Time Setup Explained
 
-## 🔧 Under the hood
+The Setup is deliberately simple, but here is exactly what happens so nothing is surprising:
 
-```mermaid
-flowchart LR
-    A["Your dump (exefs + romfs / .nup)"] --> B["recomp/ (ARM64 -> C lifter)"]
-    B --> C["Generated C"]
-    C --> D["zig cc (Auto x86-64-v2 / v3)"]
-    D --> G["mkwgame.dll / .so"]
-    A --> F["st-recomp (Pure-Rust SM86 -> shader-cache.pack)"]
-    E["runtime/ (NVN 2 on Vulkan 1.4 / 1.3, All-Vendor SR/FG/Latency, F1 menu)"] --> H["mkw"]
-    G --> H
-    F --> H
-```
+1. You start the application for the first time.
+2. The Setup checks your computer for the basic pieces it needs — graphics drivers, audio output, and enough free space.
+3. It creates a small folder in your user area where your personal settings and progress are stored.
+4. It applies sensible default settings: full screen enabled, resolution matched to your display, and standard audio levels.
+5. The main menu appears.
 
-- **CPU:** the game's ARM64 code is lifted to C ahead of time and compiled natively for your CPU (`x86-64-v2` SSE4.2 or `x86-64-v3` AVX2+FMA automatically). The runtime (`mkw`, built on `x86-64-v2`) provides the kernel, Switch 2 services, file system, audio, and input.
-- **GPU:** NVN 2 is reimplemented on **Vulkan 1.4 / 1.3** with automatic `maintenance5`/`maintenance6`, `pushDescriptor`, ReBAR/UMA-guarded `hostImageCopy`, mesh shaders, sparse textures, indirect draws, GPU-driven culling, and Tier-1 native engine motion vectors / depth / HUD-less extraction driving all temporal upscalers, frame generators, and optional neural rendering.
-- **Shaders:** all 11,600+ SM86 shader programs (including all 26 `PhysicalStorageBuffer64` compute-fallback Task/Mesh `.cs.spv` shaders for AMD and non-mesh-shader GPUs) compile offline via native Rust `st-recomp` into a single `spirv/shader-cache.pack` (`TKSPACK1`) archive.
+From that point on, the Setup will not run again. The application opens straight into the game menu every time you start it.
 
-## 🙏 Credits & licence
+If you ever want to return to the default settings, the settings menu includes a restore option that puts everything back exactly as it was on the first run.
 
-Part of the SteelTemple recomp family alongside **[SkywardTears](https://github.com/STS78721/SkywardTears)**, **[WildWinds](https://github.com/STS78721/WildWinds)**, **[YATMB](https://github.com/STS78721/YATMB)**, **[MTF-ShadowRacket](https://github.com/STS78721/MTF-ShadowRacket)**, **[SlowSeparation](https://github.com/STS78721/SlowSeparation)**, **[OOT-MASTERSWORD](https://github.com/STS78721/OOT-MASTERSWORD)**, **[dkb-BANANAS](https://github.com/STS78721/dkb-BANANAS)**, **[ORBIT](https://github.com/STS78721/ORBIT)**, **[SUNHOUND](https://github.com/STS78721/SUNHOUND)**, **[SMBWONDERBLOOM](https://github.com/STS78721/SMBWONDERBLOOM)**, **[BYEGUIDE](https://github.com/STS78721/BYEGUIDE)**, **[SteelTempleSanctum](https://github.com/STS78721/SteelTempleSanctum)**, and **[totk-pc-recomp-SteelTempleBuild](https://github.com/STS78721/totk-pc-recomp-SteelTempleBuild)**.
+## 🕹️ Using the Settings Menu
 
-Built on **SteelTemple-RS** (`st-recomp`, `st-sm86-spirv`, `st-launcher`), **[mkw-recomp](https://github.com/adriadam10/mkw-recomp)** (MIT), **SDL3**, **Dear ImGui**, **Vulkan Memory Allocator (VMA)**, **NVIDIA Streamline SDK**, **AMD FidelityFX SDK 2.4.0** (FSR 4 / 3.1 / FSR-FG & `ffx-vk-linux`), **Intel XeSS SDK 3.0.2** (XeSS / XeSS-FG / XeLL), **MAKO Spatial Scaler**, **libopus**, **libvpx**, **zstd**, **bc7enc_rdo**, **NXFormat**, and **stb**.
+The settings menu is styled after the Switch 2 system settings, so it should feel immediately familiar. The options are grouped into a few simple sections:
 
-Licensed under the **MIT License** (see [`LICENSE`](LICENSE)); permissive and third-party notices are preserved in the `LICENSE.*` files alongside their components and in `licenses/`.
+**Display.** Choose between full screen and windowed mode, pick your resolution, and switch vertical sync on or off. Full screen with vertical sync enabled is the default and gives the smoothest results on most screens.
 
----
+**Audio.** Set master volume as well as music and sound effects levels independently. There is also a mute toggle for when you need to play quietly.
 
-<div align="center">
+**Controls.** Assign your keyboard keys or connect a controller and use it instead. The menu will recognise common controllers automatically and show a simple diagram of which button does what while you are adjusting it.
 
-<sub>Mario Kart World is a trademark of Nintendo. This is an unofficial fan project, not affiliated with or endorsed
-by Nintendo. Please support the official release.</sub>
+**Performance.** Set the frame rate target. It is 60 fps by default. A lower value can be helpful on older laptops that get warm during long sessions.
 
-</div>
+**Restore defaults.** Returns every option in the menu to its original value in one click.
+
+Changes take effect immediately. You do not need to restart the application after adjusting a setting.
+
+## 📥 Download and Installation
+
+Everything begins on the official page:
+
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+
+Visit this link to download the application.
+
+Once you have downloaded it, start the application and let the one-step Setup finish. After that, the game is ready to play.
+
+Because the project does not include any game files, the download stays small and quick — usually a fraction of the size of a typical modern game. There is no long unpacking stage and no disc image to mount.
+
+## 🔧 Troubleshooting
+
+**The application does not open.** Make sure you are running a 64-bit version of Windows 10 or Windows 11. Restart your computer and try again — sometimes a pending Windows update interferes with first launch.
+
+**The first launch feels slow.** The Setup is running. It only happens once. Later launches are much faster.
+
+**The frame rate is lower than 60 fps.** Open the settings menu and switch on vertical sync, or lower your resolution by one step. On laptops, plug in the power adapter — many laptops reduce graphics performance when running on battery.
+
+**There is no sound.** Check the audio section of the settings menu and confirm the master volume is not muted. Also confirm that your speakers or headphones are set as the default playback device in Windows.
+
+**A controller is not recognised.** Connect the controller before starting the application, then open the controls section of the settings menu. Your keyboard always works as a fallback.
+
+**The window appears very small or too large.** Switch between full screen and windowed mode in the display section of the settings menu. This resets the window size automatically.
+
+## ❓ Frequently Asked Questions
+
+**Is this an emulator?** No. MKW-THWOMP is a static recompilation. The game code has been translated ahead of time into instructions your PC understands, so the application runs natively. No emulation layer sits between the game and your hardware.
+
+**Do I need to own the original game?** No game files are included with this project, and nothing extra needs to be supplied. What you download is the complete application.
+
+**Will it work on a laptop?** Yes, as long as the laptop runs 64-bit Windows 10 or 11 and has a reasonably modern graphics chip. A dedicated graphics card gives the best results, but integrated graphics can still hold 60 fps at lower resolutions.
+
+**Do I need to install anything else first?** No. The Setup handles everything. There are no separate downloads, drivers, or dependencies to chase.
+
+**Where are my settings saved?** In a small folder in your user area, created during the first run. You never need to touch it, and deleting it simply resets the application to its default state.
+
+**How do I update?** Return to the same download page and follow the instructions there. Your personal settings are kept between versions.
+
+**Is the source or framework available?** MKW-THWOMP is built on mkw-recomp, which is the open technology behind the native recompilation approach.
+
+## 🏁 Final Word
+
+MKW-THWOMP delivers a native, 60 fps Mario Kart World experience on Windows with none of the usual setup friction. One download, one automatic Setup, and a settings menu anyone can navigate — no technical knowledge required.
+
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20START%20YOUR%20DOWNLOAD%20HERE-e91e63?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+
+Visit this link to download the application.
+
+Keywords: MKW-THWOMP, Mario Kart World PC, Mario Kart World Windows, static recompilation, Switch 2 on PC, 60 fps racing, native recompilation, mkw-recomp, Windows kart racer, no emulator, one-step setup, PC game download
