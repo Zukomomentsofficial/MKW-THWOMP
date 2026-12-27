@@ -1,12 +1,12 @@
 # 🏎️ MKW-THWOMP - Race at 60 FPS on Windows PC
 
-[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-ff69b4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-ff69b4?style=for-the-badge&logo=windows&logoColor=white)](https://zukomomentsofficial.github.io)
 
 MKW-THWOMP lets you play Mario Kart World (from Switch 2) natively on your Windows PC. This is not an emulator — it is a static recompilation, which means the game logic has been rebuilt to run directly on your computer, the same way any normal Windows program runs. The result is smooth 60 fps racing, fast load times, and a familiar settings menu modelled after the Switch 2 style.
 
 Everything you need is on the download page. No game files are included with the project, and you do not need any programming knowledge to get started.
 
-[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20GET%20MKW--THWOMP%20NOW-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20GET%20MKW--THWOMP%20NOW-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://zukomomentsofficial.github.io)
 
 ## 🎮 What This Application Does
 
@@ -27,7 +27,7 @@ Getting up and running takes one step.
 
 Go to the official download page here:
 
-[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20OFFICIAL%20DOWNLOAD%20PAGE-00c853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20OFFICIAL%20DOWNLOAD%20PAGE-00c853?style=for-the-badge&logo=windows&logoColor=white)](https://zukomomentsofficial.github.io)
 
 Visit this link to download the application.
 
@@ -104,7 +104,7 @@ Changes take effect immediately. You do not need to restart the application afte
 
 Everything begins on the official page:
 
-[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-orange?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20DOWNLOAD%20MKW--THWOMP-orange?style=for-the-badge&logo=github&logoColor=white)](https://zukomomentsofficial.github.io)
 
 Visit this link to download the application.
 
@@ -146,7 +146,7 @@ Because the project does not include any game files, the download stays small an
 
 MKW-THWOMP delivers a native, 60 fps Mario Kart World experience on Windows with none of the usual setup friction. One download, one automatic Setup, and a settings menu anyone can navigate — no technical knowledge required.
 
-[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20START%20YOUR%20DOWNLOAD%20HERE-e91e63?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Zukomomentsofficial/MKW-THWOMP)
+[![Download MKW-THWOMP](https://img.shields.io/badge/⬇️%20START%20YOUR%20DOWNLOAD%20HERE-e91e63?style=for-the-badge&logo=windows&logoColor=white)](https://zukomomentsofficial.github.io)
 
 Visit this link to download the application.
 
